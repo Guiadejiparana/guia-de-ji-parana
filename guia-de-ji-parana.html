@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Guia de Ji-Paraná — Empresas e Restaurantes</title>
+<style>
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --surface2:#eef2ec; --text:#1a231c; --muted:#5b6b5e; --line:#dde5dc;
+  --accent:#166534; --accent-strong:#14532d; --accent-soft:#dcfce7; --chip-bg:#ffffff; --chip-active:#166534; --chip-active-text:#fff;
+  --shadow:0 1px 3px rgba(20,40,25,.08),0 6px 18px rgba(20,40,25,.06); --radius:16px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121613; --surface:#1b211c; --surface2:#232a24; --text:#eef3ee; --muted:#a7b5a9; --line:#2e3830;
+    --accent:#4ade80; --accent-strong:#86efac; --accent-soft:#1a2e1f; --chip-bg:#1b211c; --chip-active:#4ade80; --chip-active-text:#0f1a12;
+    --shadow:0 1px 3px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{padding:28px 0 8px}
+.top h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.top h1 span{color:var(--accent)}
+.top p{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:640px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.stat b{color:var(--accent)}
+.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+#busca{width:100%;height:52px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;padding:0 44px 0 44px;font-size:16px;outline:none}
+#busca:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#limpar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;border-radius:999px;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;display:none;align-items:center;justify-content:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip small{font-weight:700;opacity:.75;font-size:12px;background:var(--surface2);padding:1px 6px;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--chip-active);color:var(--chip-active-text);border-color:var(--chip-active)}
+.chip[aria-pressed="true"] small{background:rgba(255,255,255,.22)}
+.result-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 12px}
+.result-line h2{font-size:18px;margin:0;font-weight:700}
+.result-line span{font-size:14px;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:8px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.top h1{font-size:40px}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:18px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+.badge{flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);text-align:center;line-height:1.2}
+.desc{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+.rows{display:grid;gap:9px;font-size:14px}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--accent)}
+.row-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;line-height:1}
+.row-value{display:block;margin-top:2px;line-height:1.4;word-break:break-word}
+.row-value.na{color:var(--muted);font-style:italic}
+.call-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+@media(prefers-color-scheme:dark){.call-btn{color:#0f1a12}}
+.call-btn svg{width:18px;height:18px}
+.call-disabled{margin-top:auto;display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:12px;background:var(--surface2);color:var(--muted);font-size:14px;font-weight:600}
+.empty{display:none;text-align:center;padding:40px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:16px}
+.empty strong{display:block;font-size:17px;margin-bottom:6px}
+.empty p{margin:0;color:var(--muted);font-size:14px}
+.empty button{margin-top:14px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding:22px 0 32px;text-align:center}
+footer p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+footer strong{color:var(--text);display:block;font-size:15px;margin-bottom:4px}
+.visitas{margin-top:10px;color:var(--muted);font-size:14px}
+.visitas img{vertical-align:middle}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Guia de <span>Ji-Paraná</span></h1>
+    <p>Empresas e restaurantes de Ji-Paraná (RO) — endereço, telefone e horário num só lugar. Toque no telefone para ligar.</p>
+    <div class="stats" aria-label="Resumo do guia">
+      <span class="stat"><b>170</b> estabelecimentos</span>
+      <span class="stat"><b>8</b> categorias</span>
+      <span class="stat">Ji-Paraná • RO</span>
+    </div>
+  </header>
+
+  <div class="controls" role="search">
+    <label class="sr-only" for="busca">Buscar por nome</label>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="busca" type="search" placeholder="Buscar por nome… Ex.: pizzaria, farmácia, Selvas" autocomplete="off" enterkeyhint="search">
+      <button id="limpar" type="button" aria-label="Limpar busca">×</button>
+    </div>
+    <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+  </div>
+
+  <div class="result-line">
+    <h2 id="titulo-lista">Todos os estabelecimentos</h2>
+    <span id="contador" aria-live="polite">170 resultados</span>
+  </div>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="vazio">
+      <strong>Nenhum estabelecimento encontrado</strong>
+      <p>Tente outro nome ou limpe o filtro de categoria.</p>
+      <button type="button" id="reset">Ver todos</button>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Guia de Ji-Paraná</strong>
+    <p>Guia em crescimento — novos estabelecimentos de Ji-Paraná serão adicionados.</p>
+    <p class="visitas">Visitas: <img src="https://api.visitorbadge.io/api/visitors?path=guiadejiparana.netlify.app&label=Visitas&countColor=%23c0392b&style=flat&labelColor=%23555555" alt="Visitas"></p>
+  </footer>
+</div>
+
+<script>
+var CATS = ["Todas","Restaurantes","Lanchonetes e Pizzarias","Mercados","Farmácias","Padarias e Cafés","Lojas","Serviços","Publicidade"];
+// phone: null = não informado | display exactly as in source
+var DATA = [
+{n:"Selvas Restaurante",c:"Restaurantes",e:"R. Vinte e Dois de Novembro, 454, Centro",t:"(69) 99315-5237",h:"Seg a sáb, 10h às 23h",d:"Restaurante brasileiro, churrasco e sushi"},
+{n:"Divino Fogão",c:"Restaurantes",e:"R. dos Mineiros, 238",t:"(69) 99266-4184",h:"Todos os dias, 11h às 14h30",d:"Bufê brasileiro"},
+{n:"Restaurante Paladar Mineiro",c:"Restaurantes",e:"Av. Mal. Rondon, 869",t:"(69) 98160-9697",h:"Dom 11h às 15h; seg a sáb 11h às 14h30",d:"Comida caseira, self-service"},
+{n:"Restaurante Pimenta Rosa 2",c:"Restaurantes",e:"Av. Mal. Rondon, 2940",t:"(69) 99215-9750",h:"Seg a sáb, 11h às 14h30",d:""},
+{n:"Restaurante e Marmitaria É de Casa",c:"Restaurantes",e:"R. Menezes Filho, 3210",t:"(69) 99274-7511",h:"Seg a sáb, 10h30 às 14h",d:""},
+{n:"Caleche Restaurante",c:"Restaurantes",e:"R. Seis de Maio, 777, Urupá",t:"(69) 3423-7335",h:"Dom e ter a sex 18h às 00h; sáb 11h às 15h e 18h às 00h",d:"Rodízio de pizzas e massas (qua e dom); feijoada aos sábados"},
+{n:"Riad Restaurante Árabe",c:"Restaurantes",e:"R. Seis de Maio, 805, Urupá",t:"(69) 3421-5181",h:"Seg a sáb, 17h às 23h",d:"Comida árabe; rodízio de esfirras às terças"},
+{n:"Simone Restaurante",c:"Restaurantes",e:"Rua Seis de Maio, 1415, Centro",t:"(69) 98447-3302",h:null,d:"Bufê livre"},
+{n:"Furlenha Pizzaria",c:"Lanchonetes e Pizzarias",e:"R. Padre Silvio Michelussi, 1690, Nova Brasília",t:"(69) 3423-7070",h:"Dom e ter a sáb, 18h30 às 00h",d:"Rodízio de pizzas e massas às terças e quintas"},
+{n:"A Favorita Pizzaria",c:"Lanchonetes e Pizzarias",e:"Rua Amazonas, 238, Jotão",t:"(69) 3423-6060",h:null,d:"Rodízio de esfirras às terças"},
+{n:"Grande Família Pizzaria e Lanchonete",c:"Lanchonetes e Pizzarias",e:"Av. Edson Lima do Nascimento, 3048",t:"(69) 99288-0420",h:"Dom e ter a sáb, 18h30 às 23h30 (fecha segunda)",d:""},
+{n:"Pizzaria Pizza em Casa",c:"Lanchonetes e Pizzarias",e:"R. Seis de Maio, 991",t:"(69) 99276-5256",h:"Dom, seg, ter, qui, sex e sáb, 18h30 às 23h",d:""},
+{n:"Tim Pizzas",c:"Lanchonetes e Pizzarias",e:"R. Dr. Osvaldo, 1949",t:"(69) 99274-6047",h:"Seg a sáb, 18h30 às 23h30 (fecha domingo)",d:""},
+{n:"Duall Pizzas",c:"Lanchonetes e Pizzarias",e:"R. Vinte e Dois de Novembro (número não informado)",t:"(69) 99375-5281",h:"Todos os dias, 18h às 22h30",d:"Delivery e balcão"},
+{n:"Garden Churrascaria Pizzaria e Choperia",c:"Lanchonetes e Pizzarias",e:"R. Horácio Spadare, 93, Jotão",t:"(69) 3422-0001",h:"Todos os dias, 11h às 00h",d:"Churrascaria, pizzaria e choperia"},
+{n:"Supermercado Tio Beke",c:"Mercados",e:"Av. Brasil, 3449",t:null,h:null,d:""},
+{n:"Supermercado Cerejeira",c:"Mercados",e:null,t:null,h:null,d:""},
+{n:"Supermercado Irmãos Gonçalves",c:"Mercados",e:"Av. Marechal Rondon, 1793 (esquina com R. dos Mineiros)",t:"(69) 3521-8000",h:"Dom 7h às 19h; seg a sáb 7h às 21h",d:""},
+{n:"Supermercado Jeedá",c:"Mercados",e:"Av. Transcontinental, 849",t:"(69) 3416-8000",h:"Dom 7h às 20h; seg a sáb 7h às 21h",d:""},
+{n:"Armazém Supermercado",c:"Mercados",e:"R. Neumayer Pereira de Souza Junior, 240",t:"(69) 99968-7575",h:"Dom 8h às 13h; seg a sáb 7h30 às 20h",d:""},
+{n:"Supermercado Super 10",c:"Mercados",e:"R. Mato Grosso, 2836",t:"(69) 99265-0384",h:"Dom 7h às 12h30; seg a sáb 7h às 20h",d:""},
+{n:"Supermercado Vera",c:"Mercados",e:"R. Herminio Victorelli, 1100",t:"(69) 3416-9632",h:"Todos os dias, 7h30 às 20h",d:""},
+{n:"Farmácia Básica Municipal",c:"Farmácias",e:"Av. Mal. Rondon, 1192",t:"(69) 3416-4090",h:"Seg a sex, 7h30 às 19h",d:""},
+{n:"Farmácia e Drogaria Bio Farma",c:"Farmácias",e:"R. Vinte e Dois de Novembro, 801",t:"(69) 3423-7249",h:null,d:""},
+{n:"Farmácia Real",c:"Farmácias",e:"R. dos Mineiros, 298",t:"(69) 99257-7495",h:"Seg a sex 7h às 21h; sáb 7h30 às 14h",d:""},
+{n:"Farmácia Preço Baixo Ji-Paraná II",c:"Farmácias",e:"Av. Marechal Rondon, 2090, 2 de Abril",t:"(69) 3423-1399",h:null,d:""},
+{n:"Doce Sabor – Padaria e Restaurante",c:"Padarias e Cafés",e:"Av. José Carlos Martins Vilela, 1409, Colina Park",t:"(69) 99378-4083",h:"Seg a sáb, 6h às 19h",d:"Outras unidades: R. Vinte e Dois de Novembro (Casa Preta); R. Maringá, 1096 (Nova Brasília); Av. Clóvis Arraes, 516 (Urupá)"},
+{n:"Doce e Pão Padaria e Confeitaria",c:"Padarias e Cafés",e:"Av. Edson Lima do Nascimento, 5722",t:"(69) 99393-6622",h:"Dom 6h às 11h; seg a sáb 6h às 11h e 15h às 19h",d:""},
+{n:"Pão da Manhã",c:"Padarias e Cafés",e:"R. Rio Tapajós, 1185",t:"(69) 99281-0924",h:"Dom 6h às 12h30; seg a sáb 6h às 12h30 e 14h30 às 19h30",d:""},
+{n:"Padaria da Eskina",c:"Padarias e Cafés",e:"R. Pres. João Figueiredo, 2167",t:"(69) 99296-2828",h:"Todos os dias, 6h às 19h",d:""},
+{n:"Padaria Fornão",c:"Padarias e Cafés",e:"R. Mato Grosso (número não informado)",t:"(69) 3424-0648",h:"Dom 6h às 13h e 16h às 20h; seg a sáb 6h às 20h",d:""},
+{n:"Mundo das Malhas",c:"Lojas",e:"Av. Brasil, esquina com T10",t:"WhatsApp (69) 99259-9406",h:null,d:"Cama, mesa e banho, moda e utilidades"},
+{n:"Lojas Royal",c:"Lojas",e:"Av. Marechal Rondon, 615, Centro",t:"(69) 3421-9600",h:null,d:""},
+{n:"Hering",c:"Lojas",e:"Av. Mal. Rondon, 637",t:"(69) 3423-8405",h:"Seg a sex 8h às 18h; sáb 8h às 16h",d:"Moda"},
+{n:"Arezzo",c:"Lojas",e:"Av. Mal. Rondon, 764",t:"(69) 99935-9866",h:"Seg a sex 8h às 18h; sáb 8h às 13h",d:"Calçados e bolsas"},
+{n:"Dona Mocinha",c:"Lojas",e:"Av. Mal. Rondon, 800",t:"(69) 99235-0415",h:"Seg a sáb, 8h30 às 18h30",d:"Sapatos, bolsas e acessórios"},
+{n:"Laboratório Biomed",c:"Serviços",e:"Av. Jorge Teixeira, em frente ao TAI Max da T-23",t:"(69) 99956-7726",h:null,d:"Laboratório de análises clínicas"},
+{n:"Larison Hotéis",c:"Serviços",e:"Av. Mal. Rondon, 1800",t:"(69) 2181-5484",h:"Atendimento 24 horas",d:"Hotel"},
+{n:"Hotel Jacone",c:"Serviços",e:"R. Dois de Abril, 1530",t:"(69) 3422-0157",h:null,d:"Hotel"},
+{n:"Hostel D'Avila",c:"Serviços",e:"Rua Padre Adolfo Roll, 465, Casa Preta",t:"WhatsApp (69) 99373-0284",h:null,d:"Hospedagem familiar e econômica"},
+{n:"Quentinhas da Rau",c:"Restaurantes",e:"R. Rio Tocantins, Ji-Paraná – RO",t:"(69) 99254-5280",h:"seg–sex 11:00–13:30",d:""},
+{n:"Espeto Maia",c:"Restaurantes",e:"R. Rio Mamoré, 634, Ji-Paraná – RO",t:"(69) 99235-6576",h:"seg, ter, qui e sex 11:30–23:00; qua 18:00–23:00; sáb 11:00–15:00",d:""},
+{n:"Restaurante e Marmitaria Sabor de Mãe",c:"Restaurantes",e:"R. Rio Negro, Ji-Paraná – RO",t:"(69) 99282-4311",h:"todos os dias 9:00–15:00",d:""},
+{n:"Murat's Espeteria",c:"Restaurantes",e:"Ji-Paraná – RO (endereço sem rua no cadastro)",t:"(69) 99216-7761",h:"dom 19:00–23:00; seg–qui 11:00–14:00 e 19:00–23:00; sex 11:00–23:00; sáb 11:00–14:00",d:""},
+{n:"Espetaria Cantinho do Quintal Campos",c:"Restaurantes",e:"R. Vitória Régia, 891, Ji-Paraná – RO",t:"(69) 99345-5412",h:"seg 18:30–22:30; ter–sex 19:00–22:30",d:""},
+{n:"364 Steakhouse",c:"Restaurantes",e:"R. Dois de Abril, 1974 (ao lado do Senac), Ji-Paraná – RO",t:"(69) 99259-7844",h:"seg–sáb 18:30–23:00",d:""},
+{n:"Hamburgueria Dallas Smash Burguer",c:"Lanchonetes e Pizzarias",e:"Av. JK, 1331, Ji-Paraná – RO",t:"(69) 99344-2330",h:"dom e ter–sáb 17:00–23:30",d:""},
+{n:"Lanchonete Hamburgueria Paraíso",c:"Lanchonetes e Pizzarias",e:"R. Gov. Jorge Teixeira, 766, Ji-Paraná – RO",t:"(69) 99301-2283",h:"dom e ter–sáb 18:00–00:00",d:""},
+{n:"Mike's Diner Hamburgueria Retro",c:"Lanchonetes e Pizzarias",e:"R. Seis de Maio, 1040, Ji-Paraná – RO",t:"(69) 99358-9719",h:"dom e ter–sáb 19:00–00:00",d:""},
+{n:"Lanchonete e Pastelaria da Neuza",c:"Lanchonetes e Pizzarias",e:"Rua das Mangueiras, 2184, Ji-Paraná – RO",t:"(69) 99279-6376",h:"dom, seg, ter, qua, qui e sáb 18:00–23:00",d:""},
+{n:"Lanchonete Novo Sabor",c:"Lanchonetes e Pizzarias",e:"R. dos Mineiros, Ji-Paraná – RO",t:"(69) 99371-3163",h:"dom 9:00–23:30; seg–qui 6:30–23:00; sex e sáb 6:30–23:30",d:""},
+{n:"Tudão Beer Lanchonete",c:"Lanchonetes e Pizzarias",e:"R. Uruguai, 1754",t:"(69) 99308-0636",h:"Todos os dias, 18h às 00h",d:"Lanchonete e sanduicheria"},
+{n:"Mercado Rondon",c:"Mercados",e:"R. Mato Grosso, 3618, Ji-Paraná – RO",t:"(69) 99321-4717",h:"dom 7:00–13:00; seg–sáb 8:00–20:00",d:""},
+{n:"Max Tai Ji",c:"Mercados",e:"Av. Mal. Rondon, 3017, Ji-Paraná – RO",t:"(69) 3421-9595",h:"seg 7:00–21:00; ter–sex 7:00–20:30; sáb 7:00–12:00",d:""},
+{n:"Supermercado Taí Max",c:"Mercados",e:"R. Cedro, 2479, Ji-Paraná – RO",t:"(69) 3424-5829",h:"todos os dias 6:30–20:00",d:""},
+{n:"Supermercado Gaúcho",c:"Mercados",e:"Av. Castelo Branco, 478, Ji-Paraná – RO",t:"(69) 99205-5143",h:"dom 8:30–13:00; seg–sáb 8:30–20:00",d:""},
+{n:"Farmácia Pague Menos",c:"Farmácias",e:"Av. Mal. Rondon, 2142, Ji-Paraná – RO",t:"(69) 4002-8282",h:"dom 8:00–20:00; seg–sáb 7:00–22:00",d:""},
+{n:"Drogaria Brasil Farma",c:"Farmácias",e:"Av. Brasil, T-20, 1803, Ji-Paraná – RO",t:"(69) 99326-2500",h:"todos os dias 7:00–22:00",d:""},
+{n:"Farmácia Jifarma",c:"Farmácias",e:"Av. Brasil, 722, Ji-Paraná – RO",t:"(69) 99240-3322",h:"seg–sáb 8:00–20:00",d:""},
+{n:"Farmácia Presidencial",c:"Farmácias",e:"Rua Trinta e Um de Março, 1624, Ji-Paraná – RO",t:"(69) 3423-8098",h:"todos os dias 7:00–21:45",d:""},
+{n:"Padaria Ki-Pão Jotão",c:"Padarias e Cafés",e:"Av. Raimundo José da Silva, 168, Ji-Paraná – RO",t:"(69) 99283-8250",h:"dom 6:00–14:00; seg–sáb 6:00–20:00",d:""},
+{n:"Confeitaria Wille Bolos",c:"Padarias e Cafés",e:"Av. Eng. Manfredo Barata Almeida da Fonseca, 542, Ji-Paraná – RO",t:"(69) 99291-1297",h:"seg–sex 8:00–11:00 e 14:00–22:00",d:""},
+{n:"Art Pão Panificadora & Confeitaria",c:"Padarias e Cafés",e:"Rua Trinta e Um de Março, 746, Ji-Paraná – RO",t:"(69) 3421-4437",h:"seg–sáb 6:00–11:00 e 14:00–19:00",d:""},
+{n:"3 Passos Calçados",c:"Lojas",e:"Rua Trinta e Um de Março, 612, Ji-Paraná – RO",t:"(69) 99269-0612",h:"seg–sex 8:30–18:30; sáb 8:30–16:00",d:""},
+{n:"Central Calçados",c:"Lojas",e:"Av. Brasil, 519, Ji-Paraná – RO",t:"(69) 3421-9978",h:"seg–sex 8:30–18:30; sáb 8:30–17:00",d:""},
+{n:"Studio Z",c:"Lojas",e:"Av. Brasil, 256, Ji-Paraná – RO",t:"(69) 99922-2682",h:"seg–sáb 8:00–18:30",d:""},
+{n:"Lojas Via Vip",c:"Lojas",e:"Av. Brasil, 922, Ji-Paraná – RO",t:"(69) 3421-8750",h:"seg–sáb 8:00–18:00",d:""},
+{n:"Souto – Laboratório de Análises Clínicas",c:"Serviços",e:"R. Menezes Filho, 3180, Ji-Paraná – RO",t:"(69) 99379-2294",h:"seg–sex 6:30–17:00; sáb 7:00–11:00",d:""},
+{n:"Biocenter Laboratório de Análises Clínicas",c:"Serviços",e:"R. Seis de Maio, 1373, Ji-Paraná – RO",t:"(69) 99229-9525",h:"seg–sex 6:00–12:00 e 14:00–17:00; sáb 7:00–11:00",d:""},
+{n:"Laboratório Medlab Análises Clínicas",c:"Serviços",e:"R. São João, 1369, Ji-Paraná – RO",t:"(69) 99231-4038",h:"seg–sex 7:00–13:00 e 14:00–17:00",d:""},
+{n:"Extreme Publicidade",c:"Publicidade",e:null,t:"(69) 99341-9038",h:"08h às 12h e 14h às 18h",d:"Carro de som e moto som — Melhor Propaganda Volante 2026"},
+{n:"Pão e Brasa Espetinhos",c:"Restaurantes",e:"R. Menezes Filho (número não informado), Ji-Paraná – RO",t:"(69) 99371-3912",h:"dom, ter e qua 19:00–22:30; sex 19:00–23:00; sáb 19:00–22:30",d:"Espetinhos"},
+{n:"Cantina Salada Mix",c:"Restaurantes",e:"R. Rio Amazonas, 351, Ji-Paraná – RO",t:"(69) 99292-5048",h:"seg–sex 7:00–22:00",d:"Cantina, saladas e refeições"},
+{n:"Ponto do Espeto",c:"Restaurantes",e:"R. Padre Adolfo Rhol, 496, Ji-Paraná – RO",t:"(69) 99369-9109",h:"seg–sex 18:00–22:00",d:"Espetos"},
+{n:"Frangoteria Petiscaria do Cheff",c:"Restaurantes",e:"R. Ciro Escobar (número não informado), Ji-Paraná – RO",t:"(69) 99343-9111",h:"seg–sex 18:00–00:00",d:"Frangoteria e petiscaria"},
+{n:"Rei do Espeto",c:"Restaurantes",e:"R. São Manoel (número não informado), Ji-Paraná – RO",t:"(69) 99249-9097",h:"ter–dom 19:00–23:00",d:"Churrasquinho, cerveja e porções; delivery"},
+{n:"Dois Coqueiros Restaurante",c:"Restaurantes",e:"R. dos Babaçús, 246, Ji-Paraná – RO",t:"(69) 99273-1998",h:"seg–sex 11:00–14:00; sáb 11:00–15:00",d:"Pratos e drinks"},
+{n:"Big Bang",c:"Lanchonetes e Pizzarias",e:"R. Menezes Filho, 1641, Ji-Paraná – RO",t:"(69) 3422-3600",h:"dom 17:30–00:00; ter 17:00–00:00; qua–sáb 17:30–00:00",d:"Rodízio de pizzas às quartas; pizzas, massas e pastéis"},
+{n:"Em Casa Pizzas e Dois Hambúrgueres",c:"Lanchonetes e Pizzarias",e:"R. Henrique Dias, 462, Ji-Paraná – RO",t:"(69) 99212-2915",h:"dom 7:00–23:30; seg–sáb 7:30–23:30",d:"Pizzas e hambúrgueres"},
+{n:"Taí Max – T4",c:"Mercados",e:"R. Mis. Gunnar Vingren, 1720, Ji-Paraná – RO",t:"(69) 99266-1127",h:"todos os dias 6:30–19:30",d:""},
+{n:"Supermercado CELUPI",c:"Mercados",e:"R. Santa Luzia, 1362, Ji-Paraná – RO",t:"(69) 3421-9948",h:"dom 7:00–12:00; seg–sáb 7:00–20:00",d:""},
+{n:"Mercado União",c:"Mercados",e:"Av. Brasil, 2694, Ji-Paraná – RO",t:"(69) 98461-3939",h:null,d:""},
+{n:"Supermercado Tropical",c:"Mercados",e:"R. dos Mineiros, 731, Ji-Paraná – RO",t:"(69) 3422-5100",h:"dom 7:00–13:00; seg–sáb 7:00–20:00",d:""},
+{n:"Farmácias MedFarma",c:"Farmácias",e:"Av. Mal. Rondon, 2197, 2 de Abril, Ji-Paraná – RO",t:"(69) 99370-5239",h:"dom 8:00–22:00; seg–sáb 7:00–22:00",d:""},
+{n:"L'Essence Farmácia de Manipulação",c:"Farmácias",e:"Av. Mal. Rondon, 1790, Ji-Paraná – RO",t:"(69) 99362-8019",h:"seg–sex 8:00–18:00; sáb 8:00–12:00",d:"Farmácia de manipulação"},
+{n:"Farmácia Preço Baixo (Monte Castelo)",c:"Farmácias",e:"R. Monte Castelo, 394, Ji-Paraná – RO",t:"(69) 99969-1768",h:"dom 8:00–22:00; seg–sáb 7:00–22:00",d:""},
+{n:"Drogarias Ultra Popular",c:"Farmácias",e:"Av. Marechal Rondon, 2050, Dois de Abril, Ji-Paraná – RO",t:"(69) 99284-5956",h:"Todos os dias, 24 horas",d:"Farmácia 24 horas"},
+{n:"Padaria Max Pão",c:"Padarias e Cafés",e:"Av. Aracajú, 1571, Ji-Paraná – RO",t:"(69) 3421-5105",h:"dom 6:00–11:30; seg–sex 5:30–11:30 e 14:00–19:00; sáb 5:30–11:30",d:"Panificadora"},
+{n:"Padaria Central do Pão",c:"Padarias e Cafés",e:"Av. São Paulo, 2958, Ji-Paraná – RO",t:"(69) 99212-8454",h:null,d:"Panificadora e confeitaria"},
+{n:"Pretzel Café",c:"Padarias e Cafés",e:"R. Seis de Maio, 880, Ji-Paraná – RO",t:"(69) 99267-3988",h:"seg–sex 8:00–18:30; sáb 8:00–12:00 e 15:00–18:30",d:"Pretzels, bolos e café"},
+{n:"Café Prático",c:"Padarias e Cafés",e:"R. Trinta e Um de Março, 522, Sl 3, Ji-Paraná – RO",t:"(69) 98484-4973",h:"seg–sex 8:00–12:00 e 14:00–18:00",d:"Cafeteria"},
+{n:"Severo Calçados e Bolsas",c:"Lojas",e:"Av. Mal. Rondon (número não informado), Ji-Paraná – RO",t:"(69) 99263-2877",h:"seg–sex 8:00–18:30; sáb 8:00–17:00",d:"Calçados e bolsas"},
+{n:"Loja Equilíbrio",c:"Lojas",e:"Av. Mal. Rondon, 755, Ji-Paraná – RO",t:"(69) 3422-2070",h:"seg–sáb 8:00–19:00",d:"Moda feminina, masculina, calçados e acessórios"},
+{n:"Pingão da Economia",c:"Lojas",e:"Av. Mal. Rondon, 2142, Ji-Paraná – RO",t:"(69) 99207-9207",h:"seg–sex 8:00–18:00; sáb 8:00–16:00",d:"Moda"},
+{n:"Loja Duas Marias",c:"Lojas",e:"Av. Mal. Rondon, 1298, Ji-Paraná – RO",t:"(69) 99982-2324",h:"seg–sex 9:00–18:30; sáb 9:00–18:00",d:"Calçados femininos de marca própria e bolsas"},
+{n:"LM Pegue e Monte",c:"Serviços",e:"R. Cambé (número não informado), Ji-Paraná – RO",t:"(69) 99335-2420",h:"seg–sex 7:00–19:00; sáb 7:00–13:00",d:"Aluguel de decoração para festas (pegue e monte)"},
+{n:"Jhow Auto Elétrica",c:"Serviços",e:"R. Dr. Fiel, Jotão (número não informado), Ji-Paraná – RO",t:"(69) 9276-3200",h:null,d:"Auto elétrica"},
+{n:"Auto Elétrica 364",c:"Serviços",e:"Av. Transcontinental, 2005, Ji-Paraná – RO",t:"(69) 3422-2535",h:"seg–sex 7:00–18:00; sáb 7:00–12:00",d:"Auto elétrica e peças"},
+{n:"Universo Vet Centro Médico Veterinário",c:"Serviços",e:"R. Menezes Filho, 3325, Casa Preta, Ji-Paraná – RO",t:"WhatsApp (69) 99338-5620",h:null,d:"Clínica veterinária: consultas, vacinas e exames"},
+{n:"Pet Shop Studio Pet",c:"Serviços",e:"R. João dos Santos Filho, 189, Ji-Paraná – RO",t:"(69) 98412-7823",h:"seg–sex 7:30–18:00; sáb 7:30–16:30",d:"Banho e tosa; estética animal"},
+{n:"Cageovet",c:"Serviços",e:"Av. Transcontinental, 1551, Ji-Paraná – RO",t:"(69) 3423-0974",h:"seg–sex 8:00–18:00; sáb 8:00–11:30",d:"Distribuidora de produtos pet; rações e medicamentos veterinários"},
+{n:"LR Oficina Mecânica",c:"Serviços",e:"Rua Calama, Ji-Paraná – RO",t:"(69) 99297-4412",h:null,d:"Oficina mecânica e preparação de carro"},
+{n:"Destak Espaço Automotivo",c:"Serviços",e:"Av. Edson Lima do Nascimento, T16, em frente ao setor Greenville",t:"(69) 99268-3551",h:"seg–sex 7:30–17:30; sáb 7:30–12:30",d:"Ar-condicionado automotivo, insulfilm, estética e acessórios"},
+{n:"Minas Gás e Água",c:"Serviços",e:"R. T-5 entre K-3 e K-2, Bairro São Francisco",t:"(69) 99246-0775",h:null,d:"Revenda credenciada para distribuição do Gás do Povo. Entrega rápida, segura e com qualidade."},
+{n:"Farmácia MegaFarma",c:"Farmácias",e:"Av. Brasil, 453, Nova Brasília",t:"(69) 99225-9535",h:"dom 8:00–22:00; seg–sáb 7:30–22:00",d:""},
+{n:"Farmácia Central",c:"Farmácias",e:"R. Martins Costa, 287",t:"(69) 3416-9896",h:null,d:""},
+{n:"Farmácia Trip Popular",c:"Farmácias",e:"Av. Brasil, 162, Nova Brasília",t:"(69) 3201-0607",h:"Todos os dias, 7:00–22:00",d:""},
+{n:"Farmácia Farmais",c:"Farmácias",e:"Av. das Seringueiras, 580, Cafezinho",t:"(69) 99359-4537",h:"dom 8:00–13:00; seg–sáb 7:30–21:00",d:""},
+{n:"Farmácia Nova Farma",c:"Farmácias",e:"Av. das Seringueiras, 323, Cafezinho",t:"(69) 3424-9662",h:null,d:""},
+{n:"Farmácia e Drogaria Paulo",c:"Farmácias",e:"Av. Transcontinental, 1150",t:"(69) 3422-3031",h:null,d:""},
+{n:"Farmácia São Geraldo",c:"Farmácias",e:"Av. Brasil, 2013, Nova Brasília",t:"(69) 3424-2722",h:null,d:""},
+{n:"Farmácia Flora Medicinal",c:"Farmácias",e:"R. Idelfonso Silva, 1528",t:"(69) 3422-1551",h:"seg–sex 8:00–12:00 e 14:00–18:00; dom 9:00–12:00",d:""},
+{n:"Farmácias FTB",c:"Farmácias",e:"R. Martins Costa, 309",t:"(69) 3423-0276",h:"seg–sex 8:00–18:00; sáb 8:00–13:00",d:""},
+{n:"Farmácia Passarela",c:"Farmácias",e:"Av. Brasil, 2093, Nova Brasília",t:"(69) 99200-4261",h:"seg–sáb 8:00–20:00",d:""},
+{n:"Drogaria Goiás",c:"Farmácias",e:"Av. Mal. Rondon, 2230, 2 de Abril",t:"(69) 3421-3949",h:"dom 8:00–22:00; seg–sáb 7:00–22:00",d:""},
+{n:"Farmácia DutraFarma",c:"Farmácias",e:"R. dos Mineiros, 198, Centro",t:"(69) 3416-9895",h:null,d:""},
+{n:"Drogaria Ji Med",c:"Farmácias",e:"R. dos Mineiros, 260, Centro",t:"(69) 3421-4681",h:null,d:""},
+{n:"Farmácia Preço Ultra Baixo",c:"Farmácias",e:"R. Trinta e Um de Março, 927, Jd. dos Migrantes",t:"(69) 99220-1889",h:null,d:""},
+{n:"Drogasil (Mal. Rondon)",c:"Farmácias",e:"Av. Mal. Rondon, 1912, 2 de Abril",t:"(69) 99972-2459",h:"dom 8:00–22:00; seg–sáb 7:00–22:00",d:""},
+{n:"Drogasil (Luiz Muzambinho)",c:"Farmácias",e:"R. Luiz Muzambinho, 1745, T06, Nova Brasília",t:"(69) 99996-7127",h:null,d:""},
+{n:"Farmácia Monte Castelo",c:"Farmácias",e:"R. Monte Castelo, 314, Jd. dos Migrantes",t:"(69) 99202-8811",h:"seg–sex 7:30–20:00; sáb 7:30–18:00",d:""},
+{n:"Farmácia Shalon",c:"Farmácias",e:"R. Mato Grosso, 2819",t:"(69) 3416-9855",h:null,d:""},
+{n:"Farmácia Rondominas",c:"Farmácias",e:"Av. Brasil, 1659, Nova Brasília",t:"(69) 99214-4050",h:null,d:""},
+{n:"Farmácia Rondomil",c:"Farmácias",e:"Av. Brasil, 738, Nova Brasília",t:"(69) 99215-7838",h:null,d:""},
+{n:"Farmácia Vitória",c:"Farmácias",e:"Av. Brasil, 2507, Nova Brasília",t:"(69) 99336-7339",h:null,d:""},
+{n:"Farmácia Preço Baixo (Av. Brasil, 753)",c:"Farmácias",e:"Av. Brasil, 753, T6, Nova Brasília",t:"(69) 3422-6606",h:null,d:""},
+{n:"Farmácia Preço Baixo (Av. Brasil, 1833)",c:"Farmácias",e:"Av. Brasil, 1833, T15, Nova Brasília",t:"(69) 3421-1792",h:null,d:""},
+{n:"Farma Popular",c:"Farmácias",e:"Av. Brasil, 1593, T13, Nova Brasília",t:"(69) 99380-3676",h:null,d:""},
+{n:"Rede Master Farma",c:"Farmácias",e:"Av. das Seringueiras, 144, T14, Cafezinho",t:"(69) 99208-2829",h:null,d:""},
+{n:"Farma Você",c:"Farmácias",e:"Av. Gov. Jorge Teixeira, 2588, T23, Nova Brasília",t:"(69) 99949-1722",h:null,d:""},
+{n:"Drogarias Teixeira",c:"Farmácias",e:"Av. Brasil, 3524, Habitar Brasil",t:"(69) 98442-5844",h:null,d:""},
+{n:"Farmácia Renascer",c:"Farmácias",e:"Av. Édson Lima do Nascimento, 3038, Parque dos Pioneiros",t:"(69) 99225-6633",h:null,d:""},
+{n:"Farmácia Vida Farma",c:"Farmácias",e:"Av. Édson Lima do Nascimento, 5782, Jardim Capelasso",t:"(69) 99200-1030",h:null,d:""},
+{n:"Farmácia Pague Menos (Vila Jotão)",c:"Farmácias",e:"R. Amazonas, 219, Vila Jotão",t:"(69) 3423-3240",h:null,d:""},
+{n:"Farmácia Preço Baixo (Vila Jotão)",c:"Farmácias",e:"R. Martins Costa, 299, Vila Jotão",t:"(69) 98437-5671",h:null,d:""},
+{n:"Farmácia Super Popular",c:"Farmácias",e:"Av. Castelo Branco, 1330, Jd. Presidencial",t:"(69) 98402-1272",h:null,d:""},
+{n:"Farmácia Preço Justo",c:"Farmácias",e:"R. Jasmim, 2500, Santiago",t:"(69) 99373-2232",h:null,d:""},
+{n:"Drogaria Menor Preço",c:"Farmácias",e:"R. Gov. Jorge Teixeira, 1920, JK",t:"(69) 3421-4736",h:null,d:""},
+{n:"Hiper Popular Drogaria",c:"Farmácias",e:"R. Ipê, 2435, Nova Brasília",t:"(69) 99218-6957",h:"dom 8:00–14:00; seg–sáb 7:00–20:00",d:""},
+{n:"Hiper Popular Drogaria (Unidade 2)",c:"Farmácias",e:"R. Cedro, 3321, JK",t:"(69) 99342-4229",h:"dom 8:00–14:00; seg–sáb 7:00–20:00",d:""},
+{n:"Farmácia Menor Preço",c:"Farmácias",e:"R. Cedro, 3321, JK",t:"(69) 99371-2460",h:"Todos os dias, 8:00–19:00",d:""},
+{n:"Farmed",c:"Farmácias",e:"R. Cedro, 3271, T23, JK",t:null,h:null,d:""},
+{n:"Drogaria Pro Farma",c:"Farmácias",e:"Av. Ji-Paraná, 1360",t:"(69) 3422-9430",h:null,d:""},
+{n:"Farmácia Confiança",c:"Farmácias",e:"R. Monte Castelo, 452",t:"(69) 3422-1694",h:null,d:""},
+{n:"Drogarias Ultra Popular (Jotão)",c:"Farmácias",e:"R. Amazonas, 229, Vila Jotão",t:"(69) 3222-0890",h:"Todos os dias, 24 horas",d:"Farmácia 24 horas"},
+{n:"RD Farma (Av. Brasil)",c:"Farmácias",e:"Av. Brasil, 1838, Nova Brasília",t:"(69) 3316-7417",h:null,d:""},
+{n:"RD Farma (Centro)",c:"Farmácias",e:"Av. Mal. Rondon, 1783, Centro",t:"(69) 3316-7406",h:null,d:""},
+{n:"RD Farma (Monte Castelo)",c:"Farmácias",e:"R. Monte Castelo, 164, 2 de Abril",t:"(69) 3316-7400",h:null,d:""},
+{n:"RD Farma (Maringá)",c:"Farmácias",e:"R. Maringá, 618, Nova Brasília",t:"(69) 3316-7406",h:null,d:""},
+{n:"Bemol Farma",c:"Farmácias",e:"Av. Brasil, 520, Nova Brasília",t:"(92) 3133-3700",h:null,d:""},
+{n:"Farmácia Brasil",c:"Farmácias",e:"Av. Brasil, 786, Nova Brasília",t:"(69) 3423-0066",h:null,d:""},
+{n:"Farmácia Dinâmica",c:"Farmácias",e:"Av. das Seringueiras, 1880",t:"(69) 3423-2026",h:null,d:""},
+{n:"Farmácia Santa Rita",c:"Farmácias",e:"Av. Brasil, 1065, Nova Brasília",t:"(69) 3421-2661",h:null,d:""},
+{n:"Farmácia Ideal",c:"Farmácias",e:"Av. Brasil, 407, Nova Brasília",t:"(69) 3421-2035",h:null,d:""},
+{n:"Farmácia NPS",c:"Farmácias",e:"Av. Brasil, 571, Nova Brasília",t:"(69) 3421-2039",h:null,d:""},
+{n:"Farmartesanal",c:"Farmácias",e:"R. Presbítero Honorato Pereira, 1935",t:"(69) 3422-4999",h:null,d:""},
+{n:"Farmatua",c:"Farmácias",e:"Av. Aracaju, 1635",t:"(69) 3421-2356",h:null,d:""},
+{n:"Novabio Produtos para Saúde",c:"Farmácias",e:"Av. Brasil, 1620, Nova Brasília",t:"(69) 3422-0442",h:null,d:"Produtos para saúde"},
+{n:"Bio Farma (Dom Bosco)",c:"Farmácias",e:"R. Mato Grosso, 2815, Dom Bosco",t:"(69) 99213-1711",h:null,d:""},
+{n:"Natupharma Farmácia de Manipulação",c:"Farmácias",e:"Av. Mal. Rondon, 1360",t:"(69) 99975-7677",h:"seg–sex 8:00–18:00; sáb 8:00–12:00",d:"Farmácia de manipulação"},
+{n:"Farma Fórmula",c:"Farmácias",e:"R. Manoel Franco, 312, Nova Brasília",t:"(69) 99369-5624",h:"seg–sáb 8:00–18:00",d:"Farmácia de manipulação"},
+{n:"Fórmula X Farmácia de Manipulação",c:"Farmácias",e:"R. Vinte e Dois de Novembro, 113",t:"(69) 3421-2298",h:"seg–sex 8:00–18:00; sáb 8:00–12:00",d:"Farmácia de manipulação"},
+{n:"Pharmafito Farmácia de Manipulação",c:"Farmácias",e:"Av. Ji-Paraná, 938",t:"(69) 99360-2945",h:"seg–sex 8:00–18:00",d:"Farmácia de manipulação"},
+{n:"Exclusiva Farmácia de Manipulação",c:"Farmácias",e:"Av. Transcontinental, 957",t:"(69) 3421-0077",h:"seg–sex 8:00–18:00",d:"Farmácia de manipulação"},
+{n:"Lux Farmácia de Manipulação",c:"Farmácias",e:"R. Vinte e Dois de Novembro, 867, Casa Preta",t:"(69) 98494-9450",h:"seg–sex 8:00–18:00; sáb 8:00–12:00",d:"Farmácia de manipulação"},
+{n:"O Boticário (IG Shopping)",c:"Lojas",e:"Av. das Seringueiras, 1201, Cafezinho",t:"(69) 3424-3522",h:"dom 14:00–20:00; seg–sáb 10:00–22:00",d:"Cosméticos e perfumaria"},
+{n:"O Boticário (2 de Abril)",c:"Lojas",e:"Av. Mal. Rondon, 2306, 2 de Abril",t:"(69) 99257-0370",h:"seg–sex 8:00–18:30; sáb 8:00–17:00",d:"Cosméticos e perfumaria"},
+{n:"O Boticário (Centro)",c:"Lojas",e:"Av. Mal. Rondon, 517, Centro",t:"(69) 3421-4844",h:"seg–sex 8:00–18:00; sáb 8:00–14:00",d:"Cosméticos e perfumaria"},
+{n:"O Boticário (Av. Brasil)",c:"Lojas",e:"Av. Brasil, 114, Nova Brasília",t:"(69) 3421-1646",h:"seg–sex 8:00–18:00; sáb 8:00–14:00",d:"Cosméticos e perfumaria"},
+{n:"O Boticário (Presb. Honorato Pereira)",c:"Lojas",e:"R. Presbítero Honorato Pereira, 1522",t:"(69) 3421-1821",h:"seg–sex 8:00–18:00; sáb 8:00–12:00",d:"Cosméticos e perfumaria"}
+];
+
+var NA = "não informado";
+var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>';
+
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function telHref(display){
+  var digits = (display||"").replace(/\D/g,"");
+  return "tel:+55" + digits;
+}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+
+var activeCat = "Todas";
+var grid = document.getElementById("grid");
+var filtrosEl = document.getElementById("filtros");
+var buscaEl = document.getElementById("busca");
+var limparEl = document.getElementById("limpar");
+var contadorEl = document.getElementById("contador");
+var tituloEl = document.getElementById("titulo-lista");
+var vazioEl = document.getElementById("vazio");
+
+// Build filter chips with counts
+CATS.forEach(function(cat){
+  var count = cat==="Todas" ? DATA.length : DATA.filter(function(x){return x.c===cat;}).length;
+  var b = document.createElement("button");
+  b.type="button"; b.className="chip"; b.dataset.cat=cat;
+  b.setAttribute("aria-pressed", cat==="Todas" ? "true":"false");
+  b.innerHTML = esc(cat) + " <small>" + count + "</small>";
+  b.addEventListener("click", function(){
+    activeCat = cat;
+    var chips = filtrosEl.querySelectorAll(".chip");
+    for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed", chips[i].dataset.cat===cat ? "true":"false");
+    render();
+  });
+  filtrosEl.appendChild(b);
+});
+
+function cardHTML(item){
+  var addr = item.e ? '<span class="row-value">'+esc(item.e)+'</span>' : '<span class="row-value na">'+NA+'</span>';
+  var hours = item.h ? '<span class="row-value">'+esc(item.h)+'</span>' : '<span class="row-value na">'+NA+'</span>';
+  var desc = item.d ? '<p class="desc">'+esc(item.d)+'</p>' : '';
+  var phoneBlock;
+  if(item.t){
+    phoneBlock = '<a class="call-btn" href="'+telHref(item.t)+'" aria-label="Ligar para '+esc(item.n)+'">'+ICON_PHONE+'<span>'+esc(item.t)+'</span></a>';
+  } else {
+    phoneBlock = '<div class="call-disabled">'+ICON_PHONE+'<span>Telefone: '+NA+'</span></div>';
+  }
+  // Phone row also shown in details for completeness when there's a number; the button is the tel: link
+  return '<article class="card">'
+    + '<div class="card-head"><h3>'+esc(item.n)+'</h3><span class="badge">'+esc(item.c)+'</span></div>'
+    + desc
+    + '<div class="rows">'
+    + '<div class="row">'+ICON_PIN+'<div><span class="row-label">Endereço</span>'+addr+'</div></div>'
+    + '<div class="row">'+ICON_CLOCK+'<div><span class="row-label">Horário</span>'+hours+'</div></div>'
+    + '</div>'
+    + phoneBlock
+    + '</article>';
+}
+
+function render(){
+  var q = norm(buscaEl.value.trim());
+  limparEl.style.display = buscaEl.value ? "flex" : "none";
+  var filtered = DATA.filter(function(item){
+    if(activeCat!=="Todas" && item.c!==activeCat) return false;
+    if(!q) return true;
+    // Busca por nome (também aceita trecho do endereço/descrição para facilitar)
+    return norm(item.n).indexOf(q)>-1 || norm(item.c).indexOf(q)>-1 || norm(item.d).indexOf(q)>-1 || norm(item.e||"").indexOf(q)>-1;
+  });
+  grid.innerHTML = filtered.map(cardHTML).join("");
+  contadorEl.textContent = filtered.length + (filtered.length===1 ? " resultado" : " resultados");
+  tituloEl.textContent = activeCat==="Todas" ? "Todos os estabelecimentos" : activeCat;
+  vazioEl.style.display = filtered.length===0 ? "block" : "none";
+  grid.style.display = filtered.length===0 ? "none" : "grid";
+}
+
+buscaEl.addEventListener("input", render);
+limparEl.addEventListener("click", function(){ buscaEl.value=""; render(); buscaEl.focus(); });
+document.getElementById("reset").addEventListener("click", function(){
+  buscaEl.value=""; activeCat="Todas";
+  var chips = filtrosEl.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed", chips[i].dataset.cat==="Todas" ? "true":"false");
+  render();
+});
+render();
+</script>
+</body>
+</html>
